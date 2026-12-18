@@ -14,7 +14,8 @@ Open: https://osama206202.github.io/room-shooter/
 ## Licences
 
 - Gunshot: "Random gunfire SFX" by iamoneabe, CC0 (public domain), OpenGameArt — https://opengameart.org/content/random-gunfire-sfx. Trimmed to 1.2 s and re-encoded as `shot.mp3`.
-- Everything else (pistol model, hands, room, interface, other sounds) is original to this project.
+- Pistol model: "Pistol" by Quaternius, CC0 (public domain), from the CC0-Public-Domain-Models mirror — https://github.com/Papyszoo/CC0-Public-Domain-Models/tree/main/packs/quaternius-animatedguns/models/pistol. Loaded with three.js (MIT).
+- Everything else (hands, room, interface, other sounds) is original to this project.
 
 ## Build
 
