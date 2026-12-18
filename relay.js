@@ -30,7 +30,15 @@ wss.on('connection', (ws) => {
       ws.room = room;
       if (!rooms.has(room)) rooms.set(room, new Set());
       const set = rooms.get(room);
-      if (set.size >= 2) { send(ws, { t: 'full' }); return; }
+      if (set.size >= 2) {
+        // A rejoin after a dropped socket can arrive before the old socket is
+        // reaped. Keep the newest connection rather than turning the player away.
+        const oldest = set.values().next().value;
+        if (oldest) {
+          try { oldest.terminate(); } catch { /* gone */ }
+          set.delete(oldest);
+        }
+      }
       set.add(ws);
       send(ws, { t: 'joined', peers: set.size - 1 });
       for (const other of set) if (other !== ws) send(other, { t: 'peer-here' });
